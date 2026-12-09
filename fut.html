@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Football Training | Get Started</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      color: #fff;
+      background:
+        linear-gradient(rgba(0, 35, 20, 0.72), rgba(0, 35, 20, 0.72)),
+        url("https://images.unsplash.com/photo-1579952363873-27f3bade9f55")
+        center/cover;
+    }
+
+    .card {
+      width: min(420px, 100%);
+      padding: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      background: rgba(0, 20, 12, 0.92);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: #76d89a;
+      background: rgba(118, 216, 154, 0.12);
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 34px;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      margin-bottom: 24px;
+      color: #d1dcd5;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input,
+    select,
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    input,
+    select {
+      height: 48px;
+      margin-bottom: 16px;
+      padding: 0 14px;
+      color: #17231c;
+      background: #fff;
+    }
+
+    button {
+      height: 50px;
+      margin-top: 4px;
+      color: #092015;
+      background: #62cf8b;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #79dfa0;
+      transform: translateY(-1px);
+    }
+
+    .success {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      color: #dff9e8;
+      background: rgba(98, 207, 139, 0.14);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Free Training Guide</span>
+    <h1>Improve Your Football Skills</h1>
+    <p class="subtitle">
+      Join our football training program and receive drills, tips, and match preparation advice.
+    </p>
+
+    <form id="leadForm">
+      <label for="name">Full Name</label>
+      <input id="name" name="name" type="text" placeholder="Your name" required>
+
+      <label for="email">Email Address</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+      <label for="level">Playing Level</label>
+      <select id="level" name="level" required>
+        <option value="">Select your level</option>
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+      </select>
+
+      <button type="submit">Get Free Training Guide</button>
+    </form>
+
+    <p class="success" id="successMessage">
+      Thank you! Your free guide will be emailed to you.
+    </p>
+  </main>
+
+  <script>
+    document.getElementById("leadForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const success = document.getElementById("successMessage");
+      success.style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
